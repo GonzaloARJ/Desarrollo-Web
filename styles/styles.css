@@ -10,7 +10,7 @@
        font-size: 0.8rem;
     }
 
-    h1 h2 h3 h4{
+    h1, h2, h3, h4{
        font-size: 1.2rem;
     }
 
@@ -32,10 +32,10 @@
  }   
 
 @media(min-width: 768px) and (max-width: 1024px){
-    p a{
+    p, a{
        font-size: 1.4rem;
     }
-    h1 h2 h3 h4{
+    h1, h2, h3, h4{
        font-size: 2rem;
     }
 
