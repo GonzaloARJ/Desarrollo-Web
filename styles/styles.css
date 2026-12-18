@@ -5,41 +5,6 @@
 
 @import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
 
- @media(max-width: 768px){
-    p, a{
-       font-size: 0.8rem;
-    }
-
-    h1, h2, h3, h4{
-       font-size: 1.2rem;
-    }
-
-    .inicio {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-        "bienvenida"
-        "imagen";
-    }
-
-    .grid-container {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-            "titulo"
-            "texto";
-    }
-
-    .principios {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto;
-        grid-template-areas:
-            "titulo"
-            "derecha1"
-            "izquierda1"
-            "derecha2"
-            "izquierda2";
-    }
- }
-
 @media(min-width: 768px) and (max-width: 1024px){
     p, a{
        font-size: 1.4rem;
@@ -354,4 +319,39 @@ footer{
     align-content: center;
     justify-content: left;
     align-items: flex-start;
+}
+
+@media (max-width: 768px) {
+    p, a {
+        font-size: 0.8rem;
+    }
+
+    h1, h2, h3, h4 {
+        font-size: 1.2rem;
+    }
+
+    .inicio {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "bienvenida"
+            "imagen";
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "titulo"
+            "texto";
+    }
+
+    .principios {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+            "titulo"
+            "derecha1"
+            "izquierda1"
+            "derecha2"
+            "izquierda2";
+    }
 }
