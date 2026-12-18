@@ -14,15 +14,6 @@
        font-size: 1.2rem;
     }
 
-    .grid-container {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-        "titulo"
-        "texto";
-
-    }
-
-
     .inicio {
         grid-template-columns: 1fr;
         grid-template-areas:
@@ -30,17 +21,24 @@
         "imagen";
     }
 
+    .grid-container {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "titulo"
+            "texto";
+    }
+
     .principios {
         grid-template-columns: 1fr;
         grid-template-rows: auto;
         grid-template-areas:
-        "titulo"
-        "derecha1"
-        "izquierda1"
-        "derecha2"
-        "izquierda2";
+            "titulo"
+            "derecha1"
+            "izquierda1"
+            "derecha2"
+            "izquierda2";
     }
- }   
+ }
 
 @media(min-width: 768px) and (max-width: 1024px){
     p, a{
@@ -354,6 +352,6 @@ footer{
     background-color: #191d24;
     display: flex;
     align-content: center;
-    justify-content: center;
+    justify-content: left;
     align-items: flex-start;
 }
