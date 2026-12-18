@@ -29,6 +29,11 @@
     padding: 0;    
 }
 
+img {
+    max-width: 100%;
+    height: auto;
+}
+
 /* .navlink:visited{
     color: #5c75d1;
 } */
@@ -353,5 +358,35 @@ footer{
             "izquierda1"
             "derecha2"
             "izquierda2";
+    }
+
+    header {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .navegacion {
+        gap: 12px;
+    }
+
+    .navegacion ul {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .enlaces {
+        margin: 0;
+        padding: 16px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .enlaces ul {
+        gap: 8px;
     }
 }
