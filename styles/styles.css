@@ -375,15 +375,16 @@ footer{
     }
 
     footer {
-        flex-direction: column;
+        flex-direction: row;
         align-items: center;
+        justify-content: initial;
     }
 
     .enlaces {
         margin: 0;
         padding: 16px;
         flex-direction: column;
-        align-items: center;
+        align-items: initial;
     }
 
     .enlaces ul {
