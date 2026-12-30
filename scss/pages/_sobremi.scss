@@ -1,0 +1,66 @@
+@use "../utilities/variables" as v;
+@use "../utilities/mixins" as m;
+@use "../utilities/extends";
+
+.about{
+    @extend %flex;
+    gap: 16px;
+    .inicio{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+        align-items: center;
+        gap: 20px;
+
+        grid-template-areas:
+        "bienvenida imagen";
+
+        .bienvenida {
+            display: flex;
+            flex-direction: column;
+            justify-content:flex-start;
+            align-items: left;
+            text-align: left;
+
+            grid-area: bienvenida;
+            
+            .apertura{
+                margin: 20px;
+                padding: 20px;
+                text-align: center;
+            }
+        }
+        figure{
+            img{
+                width: 40vh;
+                height: auto;
+                grid-area: imagen;
+            }
+        }
+    }
+    @include m.tablet{
+        .bienvenida{
+            @include m.flex(column, nowrap, center, center, 15px)
+        }
+        img{
+            width: 35vh;
+        }
+    }
+
+    @include m.mobile{
+        .inicio{
+            grid-template-columns: 1fr;
+            grid-template-areas:
+                "bienvenida"
+                "imagen";
+
+            figure {
+                display: flex;
+                justify-content: center;
+                img {
+                    width: 30vh;
+                }
+            }    
+        }
+    }
+}

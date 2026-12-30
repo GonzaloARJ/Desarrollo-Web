@@ -1,0 +1,181 @@
+@use "../utilities/variables" as v;
+@use "../utilities/mixins" as m;
+@use "../utilities/extends";
+
+.home {
+    @extend %flex;
+    gap: 16px;
+
+    .inicio {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+        align-items: center;
+        gap: 20px;
+
+        grid-template-areas:
+            "bienvenida imagen";
+
+        .bienvenida {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: left;
+            text-align: left;
+
+            .apertura {
+                margin: 20px;
+                padding: 20px;
+                text-align: center;
+            }
+
+            .name {
+                color: v.$accent;
+            }
+
+            a {
+                transition: all 0.5s ease;
+
+                &:hover {
+                    color: v.$accent;
+                }
+            }
+
+            grid-area: bienvenida;
+        }
+
+        .PrinciImag {
+            width: 40vh;
+            height: auto;
+            border-radius: 15px;
+        }
+
+        figure {
+            grid-area: imagen;
+        }
+
+    }
+
+    .grid-container {
+        display: grid;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid v.$border;
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: auto;
+
+        h3 {
+            text-align: center;
+        }
+
+        h3,
+        p {
+            padding: 16px;
+        }
+    }
+
+    .principios {
+        display: grid;
+        min-height: 300px;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, auto);
+        align-items: stretch;
+        align-content: center;
+        justify-content: center;
+        border: 1px solid v.$border;
+        grid-template-areas:
+            "titulo titulo"
+            "derecha1 izquierda1"
+            "izquierda2 derecha2";
+
+        h2 {
+            border-bottom: 1px solid v.$border;
+            padding-bottom: 1rem;
+            text-align: center;
+            grid-area: titulo;
+        }
+    }
+
+    .derecha1 {
+        border-bottom: 1px solid v.$border;
+        padding-bottom: 1rem;
+        align-items: center;
+        align-content: center;
+        text-align: center;
+        grid-area: derecha1;
+    }
+
+    .izquierda1 {
+        border-bottom: 1px solid v.$border;
+        padding-bottom: 1rem;
+        grid-area: izquierda1;
+    }
+
+    .derecha2 {
+        border-bottom: 1px solid v.$border;
+        padding-bottom: 1rem;
+        align-items: center;
+        align-content: center;
+        text-align: center;
+        grid-area: derecha2;
+    }
+
+    .izquierda2 {
+        border-bottom: 1px solid v.$border;
+        padding-bottom: 1rem;
+        text-align: center;
+        grid-area: izquierda2;
+    }
+
+    @include m.tablet {
+        .bienvenida {
+            @include m.flex(column, nowrap, center, center, 15px)
+        }
+
+        .PrinciImag {
+            width: 35vh;
+        }
+    }
+
+    @include m.mobile {
+        .inicio {
+            grid-template-columns: 1fr;
+            grid-template-areas:
+                "bienvenida"
+                "imagen";
+
+            figure {
+                display: flex;
+                justify-content: center;
+            }
+
+            .PrinciImag {
+                width: 30vh;
+            }
+        }
+
+        .grid-container {
+            grid-template-columns: 1fr;
+        }
+
+        .principios {
+            grid-template-columns: 1fr;
+            grid-template-rows: auto;
+            grid-template-areas:
+                "titulo"
+                "derecha1"
+                "izquierda1"
+                "derecha2"
+                "izquierda2";
+        }
+
+        .principios h2,
+        .derecha1,
+        .izquierda1,
+        .derecha2,
+        .izquierda2 {
+            width: 100%;
+            text-align: center;
+        }
+    }
+}

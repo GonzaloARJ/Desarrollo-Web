@@ -1,0 +1,58 @@
+@use "../utilities/variables" as v;
+@use "../utilities/mixins" as m;
+
+header {
+    background-color: v.$bg-sec;
+    padding: 20px 16px;
+    @include m.flex-red(row, center, center);
+}
+
+.logo img {
+    width: 80px;
+    height: auto;
+}
+
+.navegacion {
+    @include m.flex-nav(row, space-between, center, center, 60px);
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+    max-width: 1312px;
+}
+
+.navegacion ul {
+    display: flex;
+    flex-direction: row;
+    margin-top: 28px;
+    margin-bottom: 28px;
+    padding: 1px;
+    gap: 40px;
+}
+
+.navegacion .navbar-nav .nav-link {
+    color: v.$text;
+
+    &:hover {
+        color: v.$accent;
+    }
+
+    &.active {
+        color: v.$activos;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .navegacion {
+        gap: 12px;
+    }
+
+    .navegacion ul {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

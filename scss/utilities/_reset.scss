@@ -1,0 +1,47 @@
+@use "./variables" as v;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: v.$bg-ppal;
+    overflow-x: hidden;
+
+    main {
+        margin: 16px;
+        padding: 50px;
+    }
+
+    h1, h2, h3, h4 {
+        font-family: v.$font-ppal;
+        color: v.$titles
+    }
+
+    h1 {
+        font-size: 3rem;
+    }
+
+    p, a {
+        font-family: v.$font-sec;
+        color: v.$text;
+        margin: 8px;
+        padding: 1px;
+    }
+
+    p {
+        font-size: 1.5rem;
+    }
+
+    a {
+        font-size: 1.25rem;
+        border: v.$accent;
+        text-decoration: none;
+    }
+
+    ul {
+    list-style: none;
+    }
+}

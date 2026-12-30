@@ -1,0 +1,54 @@
+@use "../utilities/variables" as v;
+@use "../utilities/mixins" as m;
+
+
+footer {
+    background-color: v.$bg-sec;
+    @include m.flex-foot(center, left, flex-start);
+
+    .Derechos {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 16px;
+
+        .logo {
+            img{
+                width: 80px;
+                height: auto;
+            }
+        }
+    }
+
+    .enlaces {
+        display: inline-block;
+        margin: 16px;
+        padding: 20px;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+
+        ul {
+            display: flex;
+            flex-direction: row;
+            gap: 16px;
+        }
+    }
+
+    img{
+        width: 50px;
+        height: auto;
+    }
+
+    @include m.tablet{
+        flex-wrap: wrap;
+    }
+
+    @include m.mobile{
+        flex-direction: column;
+        align-items: center;
+    }
+}

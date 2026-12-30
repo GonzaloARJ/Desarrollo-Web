@@ -1,0 +1,103 @@
+@use "../utilities/variables" as v;
+@use "../utilities/mixins" as m;
+@use "../utilities/extends";
+
+.faq {
+    @extend %flex;
+    gap: 16px;
+
+    .inicio {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+        align-items: center;
+        gap: 20px;
+
+        grid-template-areas:
+            "bienvenida imagen";
+
+        .bienvenida {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: left;
+            text-align: left;
+
+            grid-area: bienvenida; 
+            
+            .apertura {
+                margin: 20px;
+                padding: 20px;
+                text-align: center;
+            }
+
+            .accordion {
+                --bs-accordion-bg: v.$acordeon-bg;
+                --bs-accordion-color: v.$titles;
+                --bs-accordion-border-color: v.$acordeon-borde;
+                --bs-accordion-btn-bg: v.$acordeon-bg;
+                --bs-accordion-btn-color: v.$titles;
+                --bs-accordion-active-bg: v.$accent;
+                --bs-accordion-active-color: v.$activos;
+                --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem v.$acordeon-box;
+                border-radius: 8px;
+                overflow: hidden;
+            }
+
+            .accordion-item {
+                border-color: v.$acordeon-borde;
+            }
+
+            .accordion-button {
+                font-family: v.$font-sec;
+                font-weight: 700;
+            }
+
+            .accordion-button:hover {
+                background-color: v.$acordeon-color;
+            }
+
+            .accordion-button:not(.collapsed):hover {
+                background-color: v.$accent;
+            }
+
+            .accordion-button::after {
+                filter: brightness(0) invert(1);
+            }
+        }
+
+        figure {
+            img {
+                width: 40vh;
+                height: auto;
+                grid-area: imagen;
+            }
+        }
+    }
+
+    @include m.tablet{
+        .bienvenida{
+            @include m.flex(column, nowrap, center, center, 15px)
+        }
+        img{
+            width: 35vh;
+        }
+    }
+
+    @include m.mobile{
+        .inicio{
+            grid-template-columns: 1fr;
+            grid-template-areas:
+                "bienvenida"
+                "imagen";
+
+            figure {
+                display: flex;
+                justify-content: center;
+                img {
+                    width: 30vh;
+                }
+            }    
+        }
+    }
+}
